@@ -93,6 +93,7 @@ page('services.html','Services | KF securities',f'{NSVT} services: company setup
 req='''<div class="page-hero"><div class="wrap"><div class="eyebrow">Quote request</div><h1>Request a quote</h1><p>Free and with no obligation. We reply with a written quote.</p></div></div>
 <div class="wrap" id="req"><div class="co"><div class="panel"><h3>Services selected</h3><div id="req-list" style="display:grid;gap:8px;margin-top:10px"></div><a href="/services" class="note" style="display:inline-block;margin-top:10px">+ Add more services</a></div>
 <div class="panel"><form id="req-form"><h3>Your details</h3>
+<div class="hp" aria-hidden="true"><label>Leave this empty</label><input name="website_url" tabindex="-1" autocomplete="off"></div>
 <label>Anything else we should know?</label><textarea name="details" rows="3" placeholder="Type of entity, turnover, deadlines, number of employees…"></textarea>
 <div class="row2"><div><label>Name</label><input name="name" required></div><div><label>Business name</label><input name="business"></div></div>
 <div class="row2"><div><label>Mobile / WhatsApp</label><input name="phone" required></div><div><label>City</label><input name="city"></div></div>
@@ -124,6 +125,7 @@ inv=f'''<div class="page-hero"><div class="wrap"><div class="eyebrow">Investment
 <div class="card r"><h3>Tax reporting</h3><p>Capital gains statements and mutual fund tax reporting for your income tax return.</p></div></div>
 <div class="risk"><b>{RISK}</b> KF Securities does not give individual stock recommendations or guarantee returns. Past performance is not an indicator of future returns.</div><p class="arn note"></p>
 <form class="panel" data-request="Investment enquiry" data-kind="investment" style="max-width:760px;margin-top:30px"><h3>Talk to our team</h3>
+<div class="hp" aria-hidden="true"><label>Leave this empty</label><input name="website_url" tabindex="-1" autocomplete="off"></div>
 <div class="row2"><div><label>Name</label><input name="Name" required></div><div><label>Mobile</label><input name="Mobile" required></div></div>
 <label>I'm interested in</label><select name="Interest"><option>Mutual funds / SIP</option><option>Demat &amp; trading account</option><option>Tax reports for my investments</option></select>
 <button class="btn y" style="margin-top:16px">Send on WhatsApp</button></form></div></section>'''

@@ -7,10 +7,11 @@ const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;',
 const wa = (num, text) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
 const qs = new URLSearchParams(location.search);
 const KEY='kfs_basket';
+const T0=Date.now(); // page opened: the lead intake rejects forms sent in under 3 s (bots)
 const getB = () => { try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } };
 const setB = b => { try{ localStorage.setItem(KEY, JSON.stringify(b)); }catch(e){} badge(); };
 function badge(){ const n=getB().length; $$('.basket-n').forEach(e=>{ e.textContent=n; e.parentElement.classList.toggle('hidden', n===0); }); }
-function sendLead(p){ if(!C.leadEndpoint) return; try{ fetch(C.leadEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({brand:'KF Securities',page:location.pathname,ts:new Date().toISOString()},p))}); }catch(e){} }
+function sendLead(p){ if(!C.leadEndpoint) return; try{ fetch(C.leadEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({brand:'KF Securities',page:location.pathname,ts:new Date().toISOString(),elapsed_ms:Date.now()-T0},p))}); }catch(e){} }
 function ref(p){ const d=new Date(); const z=n=>String(n).padStart(2,'0'); return p+'-'+String(d.getFullYear()).slice(2)+z(d.getMonth()+1)+z(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase(); }
 
 const mb=$('.menu-btn'); if(mb) mb.onclick=()=>$('nav.main').classList.toggle('open');
