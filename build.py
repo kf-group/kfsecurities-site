@@ -38,7 +38,7 @@ def head(title,desc,active='',canon='/',ld=None):
     links=''.join(f'<a href="{h}" class="{"active" if k==active else ""}">{t}</a>' for h,t,k in nav)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{canon}"><meta property="og:image" content="{BASE}/assets/kfs-logo.png"><meta property="og:site_name" content="KF securities"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary"><link rel="canonical" href="{BASE}{canon}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0B2545">{LD(canon,ld)}
-<link rel="icon" href="/assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/assets/kf-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"></head>
 <body style="font-family:'Source Sans 3',system-ui,sans-serif">
 <div class="top"><div class="wrap"><span>Investments · Company compliance · Legal &amp; IP · Across India since 2013</span><span>Call / WhatsApp <a href="tel:+919633444704">96334 44704</a></span></div></div>
